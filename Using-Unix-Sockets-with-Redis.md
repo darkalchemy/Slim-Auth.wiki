@@ -11,6 +11,12 @@ unixsocket /dev/shm/redis.sock
 unixsocketperm 664
 ```
 
+php.ini
+```
+session.save_handler = redis
+session.save_path = "unix:///dev/shm/redis.sock?database=2"
+```
+
 ```
 sudo usermod -a -G redis www-data
 sudo usermod -a -G www-data redis
